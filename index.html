@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez six paysages marocains dans une galerie interactive, accessible à la souris et au clavier.">
+  <title>Le Maroc en images | Galerie accessible</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body onload="addTabFocus()">
+  <header class="site-header">
+    <div class="container">
+      <h1>Le Maroc en images</h1>
+      <p>Du bleu du Rif aux dunes du Sahara, six paysages à découvrir.</p>
+    </div>
+  </header>
+  <main class="container">
+    <h2>Explorer la galerie</h2>
+    <p class="instructions">Survolez une photo, sélectionnez-la avec la touche <kbd>Tab</kbd> ou touchez-la pour l’agrandir.
+      Utilisez <kbd>Maj</kbd> + <kbd>Tab</kbd> pour revenir à la photo précédente.</p>
+    <div class="layout">
+      <section class="preview" aria-labelledby="preview-heading">
+        <h3 id="preview-heading">Aperçu</h3>
+        <div id="image" class="preview-image" aria-hidden="true">
+          <span id="preview-placeholder">Choisissez une photo</span>
+        </div>
+        <div class="preview-copy" aria-live="polite" aria-atomic="true">
+          <p id="preview-title" class="preview-title">À vous de découvrir</p>
+          <p id="preview-description">Les descriptions des paysages apparaissent ici.</p>
+        </div>
+      </section>
+      <section class="collection" aria-labelledby="collection-heading">
+        <h3 id="collection-heading">Les six destinations</h3>
+        <div class="gallery">
+        <figure class="photo" onmouseover="upDate(this, 'mouse')" onmouseleave="undo(this, 'mouse')"
+                onfocus="upDate(this, 'keyboard')" onblur="undo(this, 'keyboard')">
+          <img src="images/chefchaouen.jpg" alt="Les maisons blanches et bleues de la médina, des palmiers et une montagne verdoyante du Rif." width="1000" height="666">
+          <figcaption>Chefchaouen</figcaption>
+        </figure>
+        <figure class="photo" onmouseover="upDate(this, 'mouse')" onmouseleave="undo(this, 'mouse')"
+                onfocus="upDate(this, 'keyboard')" onblur="undo(this, 'keyboard')">
+          <img src="images/merzouga.jpg" alt="Des dunes de sable orange aux courbes ondulées, éclairées par le soleil dans le désert de l’Erg Chebbi." width="1000" height="629">
+          <figcaption>Merzouga</figcaption>
+        </figure>
+        <figure class="photo" onmouseover="upDate(this, 'mouse')" onmouseleave="undo(this, 'mouse')"
+                onfocus="upDate(this, 'keyboard')" onblur="undo(this, 'keyboard')">
+          <img src="images/ouzoud.jpg" alt="Plusieurs chutes d’eau blanches descendent le long de falaises rocheuses bordées de végétation." width="637" height="850">
+          <figcaption>Cascades d’Ouzoud</figcaption>
+        </figure>
+        <figure class="photo" onmouseover="upDate(this, 'mouse')" onmouseleave="undo(this, 'mouse')"
+                onfocus="upDate(this, 'keyboard')" onblur="undo(this, 'keyboard')">
+          <img src="images/ait-benhaddou.jpg" alt="Un village fortifié en terre ocre s’élève sur une colline, derrière des arbres et un lit de rivière sec." width="1000" height="619">
+          <figcaption>Aït Benhaddou</figcaption>
+        </figure>
+        <figure class="photo" onmouseover="upDate(this, 'mouse')" onmouseleave="undo(this, 'mouse')"
+                onfocus="upDate(this, 'keyboard')" onblur="undo(this, 'keyboard')">
+          <img src="images/essaouira.jpg" alt="Des canons longent les remparts de pierre, où des visiteurs se promènent face à l’océan Atlantique." width="1000" height="716">
+          <figcaption>Essaouira</figcaption>
+        </figure>
+        <figure class="photo" onmouseover="upDate(this, 'mouse')" onmouseleave="undo(this, 'mouse')"
+                onfocus="upDate(this, 'keyboard')" onblur="undo(this, 'keyboard')">
+          <img src="images/toubkal.jpg" alt="Des sommets rocheux du Haut Atlas, parsemés de neige, se détachent sur un ciel bleu." width="1000" height="750">
+          <figcaption>Mont Toubkal</figcaption>
+        </figure>
+        </div>
+      </section>
+    </div>
+    <noscript><p>JavaScript est désactivé : les photos et leurs descriptions restent disponibles, mais l’aperçu interactif nécessite JavaScript.</p></noscript>
+    <section class="credits" aria-labelledby="credits-heading">
+      <h2 id="credits-heading">Crédits photographiques</h2>
+      <p>Photographies libres de Wikimedia Commons, redimensionnées et compressées pour le web.</p>
+      <ul>
+        <li>Chefchaouen — <a href="https://commons.wikimedia.org/wiki/File:Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg">Badr Rachadi</a>,
+          <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.</li>
+        <li>Merzouga — <a href="https://commons.wikimedia.org/wiki/File:Merzouga_Dunes_2011.jpg">Bjørn Christian Tørrissen</a>,
+          <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>.</li>
+        <li>Cascades d’Ouzoud — <a href="https://commons.wikimedia.org/wiki/File:Ouzoud_waterfalls_from_below.jpeg">Abderrahman Ait Ali</a>,
+          <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>.</li>
+        <li>Aït Benhaddou — <a href="https://commons.wikimedia.org/wiki/File:Ksar_A%C3%AFt_Benhaddou,_Marocco_(%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8,_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E2%B4%B7%E2%B4%B7%E2%B5%93).jpg">Petar Milošević</a>,
+          <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.</li>
+        <li>Essaouira — <a href="https://commons.wikimedia.org/wiki/File:%22Ein_bemerkenswertes_historisches_Denkmal%22._16.jpg">Holger Uwe Schmitt</a>,
+          <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.</li>
+        <li>Mont Toubkal — <a href="https://commons.wikimedia.org/wiki/File:My_Toubkal.jpg">SimonKing74</a>,
+          <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="container">Projet final Coursera — Galerie de photos accessible • Mehdi</footer>
+</body>
+</html>
